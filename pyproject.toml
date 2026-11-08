@@ -1,0 +1,39 @@
+[project]
+name = "collage-layout"
+version = "0.1.0"
+description = "Lay photos out as portrait collages for feed posts and Stories: hero-plus-grid templates, carousels, panorama strips and smart crops that keep faces whole."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pillow>=13",
+]
+keywords = ["collage", "layout", "photos", "social-media", "carousel", "smart-crop", "cli"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Multimedia :: Graphics"]
+
+[project.scripts]
+collage-layout = "collage_layout.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/collage_layout"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["B905"]  # the layout code zips sequences of different lengths on purpose

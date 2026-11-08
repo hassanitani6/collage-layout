@@ -1,0 +1,40 @@
+name: Bug report
+description: A crop cuts a face, a layout fails, a file is rejected, or the tool crashes.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Before you file:** issues are public. Please don't attach personal photos. The `layout_*.json` file, or
+        the output of `collage-layout plan`, plus each photo's width and height is usually enough to reproduce a
+        layout problem. File names appear in that JSON; rename them first if they say something private.
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Environment (`collage-layout doctor` output)
+      description: Run `collage-layout doctor` and paste the result. Check it first; it should not contain personal details.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: The exact error, or what is wrong (a face cut off, a photo stretched, a layout refused...).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The command you ran, and the spec or layout JSON if it's relevant.
+      render: text
+      placeholder: collage-layout make --spec spec.json --layout P --size story
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
